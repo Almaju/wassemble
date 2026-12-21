@@ -8,7 +8,7 @@ Resolved * Step => Executed {
         * Ok<Compiled> {
             Compiled -> Called(Resolved -> Arguments * Step.Call -> Function) -> (
                 * Err<String> { Step.Name -> Outcome(String -> Returned * Verdict("error")) }
-                * Ok<Called> { Called -> Outcome(Step.Name) }
+                * Ok<Called> { Called -> Reply -> Outcome(Step.Name) }
             )
         }
     )

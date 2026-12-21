@@ -2,8 +2,23 @@
 
 Un éditeur visuel de workflows dont chaque nœud est une fonction d'un composant WebAssembly, écrit en Canon de bout en bout.
 
+## Télécharger
+
+La CI construit l'app desktop à chaque push sur la branche par défaut et la publie dans la release [`latest`](https://github.com/Almaju/wassemble/releases/tag/latest) :
+
+- macOS Apple Silicon : [wassemble-aarch64-apple-darwin.tar.gz](https://github.com/Almaju/wassemble/releases/download/latest/wassemble-aarch64-apple-darwin.tar.gz)
+- macOS Intel : [wassemble-x86_64-apple-darwin.tar.gz](https://github.com/Almaju/wassemble/releases/download/latest/wassemble-x86_64-apple-darwin.tar.gz)
+- Linux x86_64 : [wassemble-x86_64-unknown-linux-gnu.tar.gz](https://github.com/Almaju/wassemble/releases/download/latest/wassemble-x86_64-unknown-linux-gnu.tar.gz) (il faut WebKitGTK 4.1)
+- Windows x86_64 : [wassemble-x86_64-pc-windows-msvc.zip](https://github.com/Almaju/wassemble/releases/download/latest/wassemble-x86_64-pc-windows-msvc.zip)
+
+Décompresse l'archive, puis lance `wassemble/wassemble`. Sur macOS, l'app n'est pas signée : la première fois, lance `xattr -dr com.apple.quarantine wassemble` (ou ouvre-la par clic droit, puis Ouvrir).
+
+## Développer
+
 ```sh
-canon run .        # http://127.0.0.1:8080
+canon run .        # ouvre Wassemble dans une fenêtre
+canon run . --addr 127.0.0.1:8080   # ou dans le navigateur
+canon test src
 ```
 
 - **L'éditeur** (`src/web.can`) est une app web Canon. Elle s'appuie sur le paquet [`flow`](https://github.com/Almaju/canon-packages/tree/main/flow) pour le graphe (glisser, relier, zoomer) et sur [`kit`](https://github.com/Almaju/canon-packages/tree/main/kit) pour le style. Un nœud s'appelle `composant/fonction`, par exemple `encoding/base64-encoded`.
@@ -12,4 +27,3 @@ canon run .        # http://127.0.0.1:8080
 - **L'origine des composants** est `https://almaju.github.io/canon-packages` par défaut : le site de canon-packages publie le composant de chaque paquet. On peut la changer avec `WASSEMBLE_COMPONENTS=http://…`.
 - La section « Workflow » montre le même graphe au format JSON de wassemble/core.
 
-Il faut un `canon` qui inclut [canon#500](https://github.com/Almaju/canon/pull/500) (`canon upgrade` une fois qu'il est dans la nightly).

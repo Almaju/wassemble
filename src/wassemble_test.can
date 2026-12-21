@@ -1,9 +1,7 @@
-Called <- sandbox.canon.sandbox.command
-
 AnsweredUnwrapsAnError = TestResult
 
 Unit => AnsweredUnwrapsAnError {
-    List(Called("{\"error\":\"boom\"}") -> Outcome(Name("a")))
+    List(Reply("{\"error\":\"boom\"}") -> Outcome(Name("a")))
         -> List((Outcome) => String { `{Outcome.Verdict} {Outcome.Returned}` })
         -> Eq(List("error \"boom\""))
         -> TestResult
