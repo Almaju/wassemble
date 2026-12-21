@@ -43,11 +43,10 @@ jobs:
       - name: Download the nightly canon for ${{ matrix.target }}
         run: |
           curl -fsSL -o canon.tar.gz "https://github.com/Almaju/canon/releases/download/nightly/canon-nightly-${{ matrix.target }}.tar.gz"
-          mkdir -p "$RUNNER_TEMP/canon"
-          tar -xzf canon.tar.gz -C "$RUNNER_TEMP/canon" --strip-components 1
+          mkdir -p ../toolchain
+          tar -xzf canon.tar.gz -C ../toolchain --strip-components 1
           rm canon.tar.gz
-          echo "$RUNNER_TEMP/canon" >> "$GITHUB_PATH"
-          ls "$RUNNER_TEMP/canon"
+          cd ../toolchain && ls && (pwd -W 2>/dev/null || pwd) >> "$GITHUB_PATH"
       - run: canon build .
       - name: Package the app
         run: |
