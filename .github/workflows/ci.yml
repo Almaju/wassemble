@@ -40,6 +40,9 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+      # canon fetches dependencies with git: keep their line endings as
+      # committed (LF), or canon reads them as not canonically formatted.
+      - run: git config --global core.autocrlf false
       - name: Download the nightly canon for ${{ matrix.target }}
         run: |
           curl -fsSL -o canon.tar.gz "https://github.com/Almaju/canon/releases/download/nightly/canon-nightly-${{ matrix.target }}.tar.gz"
