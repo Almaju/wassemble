@@ -1,8 +1,8 @@
 Ran = Outcome
 
-Links * Outcomes * Step => Ran {
+Client * Links * Origin * Outcomes * Step => Ran {
     Links -> Upstreams(Step.Name) -> Failed(Outcomes) -> Gt(0) -> (
-        * False { Step -> Executed(Links -> Resolved(Outcomes * Step)) }
+        * False { Step -> Executed(Client * Origin * Links -> Resolved(Outcomes * Step)) }
         * True { Returned("an upstream node failed") -> Outcome(Step.Name * Verdict("skipped")) }
     )
 }

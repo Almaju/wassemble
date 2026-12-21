@@ -3,11 +3,11 @@ Base64 <- sandbox.canon.sandbox.command
 
 Package = String
 
-Package => Result<Compiled, String> {
-    Url(`{Origin()}/{Package}/{Package}.wasm`) -> (
+Client * Origin * Package => Result<Compiled, String> {
+    Url(`{Origin}/{Package}/{Package}.wasm`) -> (
         * Err<InvalidUrl> { Err(`not an address: {InvalidUrl}`) }
         * Ok<Url> {
-            Url -> Fetched -> (
+            Url -> Fetched(Client) -> (
                 * Err<HttpError> { Err(`could not download {Package}: {HttpError}`) }
                 * Ok<Fetched> { Fetched -> String -> Base64Encoded -> Base64 -> Compiled }
             )

@@ -1,13 +1,13 @@
 Progress = Outcomes
 
-Links * Outcomes * Steps => Progress {
+Client * Links * Origin * Outcomes * Steps => Progress {
     Steps -> Filter((Step) => Bool { Step -> Ready(Links * Outcomes) }) -> At(1) -> (
         * None { Steps -> Skipped(Outcomes) -> Progress }
         * Some<Step> {
             Outcomes
-                -> Append(Step -> Ran(Links * Outcomes))
+                -> Append(Step -> Ran(Client * Links * Origin * Outcomes))
                 -> Outcomes
-                -> Progress(Links * Steps)
+                -> Progress(Client * Links * Origin * Steps)
         }
     )
 }

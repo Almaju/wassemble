@@ -2,8 +2,8 @@ Arguments * Called * Function <- sandbox.canon.sandbox.command
 
 Executed = Outcome
 
-Resolved * Step => Executed {
-    Step.Package -> Compiled -> (
+Client * Origin * Resolved * Step => Executed {
+    Step.Package -> Compiled(Client * Origin) -> (
         * Err<String> { Step.Name -> Outcome(String -> Returned * Verdict("error")) }
         * Ok<Compiled> {
             Compiled -> Called(Resolved -> Arguments * Step.Call -> Function) -> (

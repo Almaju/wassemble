@@ -1,7 +1,7 @@
 Origin = String
 
-Unit => Origin {
-    EnvironmentVariable("WASSEMBLE_COMPONENTS") -> (
+Environment => Origin {
+    Environment -> EnvironmentVariable("WASSEMBLE_COMPONENTS") -> (
         * None { "https://almaju.github.io/canon-packages" }
         * Some<String> { String }
     )
