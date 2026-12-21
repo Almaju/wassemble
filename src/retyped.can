@@ -1,0 +1,14 @@
+Head * Tail <- flow
+
+Retyped = Typed
+
+Entry * Typed => Retyped {
+    Typed
+        -> Filter((Typing) => Bool { Typing.Name -> Eq(Separator(" ") -> Head(Entry)) -> Not })
+        -> Append(
+            Separator(" ")
+                -> Head(Entry)
+                -> Name
+                -> Typing(Separator(" ") -> Tail(Entry) -> Inputs)
+        )
+}

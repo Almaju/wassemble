@@ -1,0 +1,14 @@
+Substituted = String
+
+Returned * Separator * String => Substituted {
+    Position(1) -> Cut(Separator * String) -> (
+        * 0 { String }
+        * Int {
+            `{String -> Substring(From(1) * Int -> Difference(1) -> To)}{Returned}{
+                String
+                    -> Substring(Int -> Sum(Separator -> Length) -> From * String -> Length -> To)
+                    -> Substituted(Returned * Separator)
+            }`
+        }
+    )
+}

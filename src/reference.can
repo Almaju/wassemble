@@ -1,0 +1,10 @@
+Reference = String
+
+Component => Reference {
+    `ghcr.io/almaju/canon-packages/{Component}:{
+        Component -> (
+            * "encoding" => String { "0.1.2" }
+            * String => String { "0.1.0" }
+        )
+    }`
+}

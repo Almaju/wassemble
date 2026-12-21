@@ -1,0 +1,17 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install canon (nightly)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/Almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
+          echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
+      - run: canon check .
+      - run: canon test src
+      - run: canon build .

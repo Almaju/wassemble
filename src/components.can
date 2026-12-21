@@ -1,0 +1,19 @@
+Node * Nodes <- flow
+
+Components = List<Component>
+
+Nodes => Components {
+    Nodes
+        -> Folded(
+            List()
+            * (Components * Node) => Components {
+                Components
+                    -> Filter((Component) => Bool { Component -> Eq(Node.Label -> Component) })
+                    -> Length
+                    -> Eq(0) -> (
+                    * False { Components }
+                    * True { Components -> Append(Node.Label -> Component) }
+                )
+            }
+        )
+}

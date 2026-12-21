@@ -1,0 +1,8 @@
+Judged = Verdict
+
+Name * Outcomes => Judged {
+    Outcomes -> Filter((Outcome) => Bool { Outcome.Name -> Eq(Name) }) -> At(1) -> (
+        * None { "" }
+        * Some<Outcome> { Outcome.Verdict }
+    )
+}

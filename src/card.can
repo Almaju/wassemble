@@ -1,0 +1,9 @@
+Label <- flow
+
+Card = Html
+
+Label * Name * Outcomes * Typed => Card {
+    <article class="card"><h3>{Name}<small>{Label}</small></h3><textarea data-msg-input="Inputs:{Name} " placeholder="Entrées JSON, ex. [&quot;texte&quot;] — vide : les sorties des nœuds reliés" rows="2">{
+        Name -> Written(Typed)
+    }</textarea>{Name -> Report(Outcomes)}</article>
+}

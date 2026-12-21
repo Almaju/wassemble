@@ -1,0 +1,13 @@
+Request => Response {
+    Request.body() -> String -> Form -> Plan -> (
+        * Err<MalformedJson> { MalformedJson -> Body -> Response(Headers() * Status(400)) }
+        * Ok<Plan> {
+            Plan.Links
+                -> Progress(List() -> Outcomes * Plan.Steps)
+                -> Outcomes
+                -> Encoded
+                -> Body
+                -> Response(Headers() * Status(200))
+        }
+    )
+}

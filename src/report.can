@@ -1,0 +1,8 @@
+Report = Html
+
+Name * Outcomes => Report {
+    Outcomes -> Filter((Outcome) => Bool { Outcome.Name -> Eq(Name) }) -> At(1) -> (
+        * None { <p class="idle">Pas encore lancé</p> }
+        * Some<Outcome> { <pre class="{Outcome.Verdict}">{Outcome.Returned}</pre> }
+    )
+}

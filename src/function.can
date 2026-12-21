@@ -1,0 +1,7 @@
+Label <- flow
+
+Function = String
+
+Label => Function {
+    Label -> Substring(Separator("/") -> SplitAt(Label) -> Sum(1) -> From * Label -> Length -> To)
+}

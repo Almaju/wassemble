@@ -1,0 +1,14 @@
+Listed = String
+
+Items => Listed {
+    Items
+        -> Folded(
+            ""
+            * (Item * String) => String {
+                String -> Eq("") -> (
+                    * False { `{String},{Item}` }
+                    * True { Item }
+                )
+            }
+        )
+}

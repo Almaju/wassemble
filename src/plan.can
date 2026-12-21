@@ -1,0 +1,17 @@
+Edge <- flow
+
+Plan = Links * Steps
+
+Studio => Plan {
+    Studio.Graph.Edges
+        -> List((Edge) => Link { Edge.Source -> Upstream -> Link(Edge.Target -> Downstream) })
+        -> Links
+        -> Plan(Studio.Graph.Nodes -> Steps(Studio.Typed))
+}
+
+Form => Result<Plan, MalformedJson> {
+    Form
+        -> Substring(From(6) * Form -> Length -> Difference(2) -> To)
+        -> Json?
+        -> Plan
+}

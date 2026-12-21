@@ -1,0 +1,14 @@
+Commas = String
+
+(List<String>) => Commas {
+    List
+        -> Folded(
+            ""
+            * (Commas * String) => Commas {
+                Commas -> Eq("") -> (
+                    * False { `{Commas},{String}` }
+                    * True { String }
+                )
+            }
+        )
+}

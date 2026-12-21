@@ -1,0 +1,56 @@
+Connect * Edit * Editor * Graph * Head * Id * Label * Node * Nodes * Source * Spot * Tail * Target * X * Y <- flow
+Theme <- kit
+
+Init = Studio
+
+Studio => Html {
+    <main class="wassemble">{Theme()}<style>{Sheet()}</style><header>{Palette()}<form data-fetch="/run" data-fetch-msg="Ran:"><input type="hidden" name="plan" value="{
+        Studio
+            -> Plan
+            -> Encoded
+            -> String
+    }"/><button class="run">Lancer</button></form></header><section class="board">{
+        Studio.Graph -> Editor
+    }<aside>{Studio.Graph.Nodes -> Cards(Studio.Outcomes * Studio.Typed)}</aside></section><details><summary>Workflow (format wassemble/core)</summary><pre>{
+        Studio.Graph -> Workflow
+    }</pre></details></main>
+}
+
+Unit => Init {
+    List(
+        Label("encoding/base64-encoded") -> Node(Id("encode") * X(40) -> Spot(Y(80)))
+        * Label("encoding/base64-decoded") -> Node(Id("decode") * X(320) -> Spot(Y(160)))
+    )
+        -> Nodes
+        -> Graph
+        -> Connect(Source("encode") * Target("decode"))
+        -> Studio(
+            List() -> Outcomes
+            * List(Inputs("[\"Bonjour Wassemble\"]") -> Typing(Name("encode"))) -> Typed
+        )
+}
+
+Studio * Msg => Studio {
+    Separator(":") -> Head(Msg) -> (
+        * "Inputs" {
+            Separator(":")
+                -> Tail(Msg)
+                -> Entry
+                -> Retyped(Studio.Typed)
+                -> Typed
+                -> Studio(Studio.Graph * Studio.Outcomes)
+        }
+        * "Ran" {
+            Separator(":") -> Tail(Msg) -> Json -> (
+                * Err<MalformedJson> { Studio }
+                * Ok<Json> {
+                    Json -> Outcomes -> (
+                        * Err<MalformedJson> { Studio }
+                        * Ok<Outcomes> { Studio.Graph -> Studio(Outcomes * Studio.Typed) }
+                    )
+                }
+            )
+        }
+        * String { Studio.Graph -> Edit(Msg) -> Studio(Studio.Outcomes * Studio.Typed) }
+    )
+}

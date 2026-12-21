@@ -1,0 +1,8 @@
+Armed = String
+
+Pending => Armed {
+    Pending -> (
+        * None { "" }
+        * Some<Lead> { Lead.Source -> Armed }
+    )
+}

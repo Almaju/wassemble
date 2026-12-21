@@ -1,0 +1,9 @@
+Finished = Bool
+
+Name * Outcomes => Finished {
+    Outcomes
+        -> Filter((Outcome) => Bool { Outcome.Name -> Eq(Name) })
+        -> Length
+        -> Gt(0)
+        -> Finished
+}

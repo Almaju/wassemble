@@ -1,0 +1,13 @@
+Skipped = Outcomes
+
+Outcomes * Steps => Skipped {
+    Steps
+        -> Filter((Step) => Bool { Step.Name -> Finished(Outcomes) -> Not })
+        -> List(
+            (Step) => Outcome {
+                Returned("waits on itself: a loop in the links")
+                    -> Outcome(Step.Name * Verdict("skipped"))
+            }
+        )
+        -> Joined(Outcomes)
+}

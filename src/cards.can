@@ -1,0 +1,9 @@
+Node * Nodes <- flow
+
+Cards = Html
+
+Nodes * Outcomes * Typed => Cards {
+    Nodes
+        -> List((Node) => Card { Node.Id -> Name -> Card(Node.Label * Outcomes * Typed) })
+        -> Folded(Html("") * (Card * Html) => Html { Html(`{Html}{Card -> Html}`) })
+}

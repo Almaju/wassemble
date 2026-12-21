@@ -1,0 +1,11 @@
+Palette = Html
+
+Unit => Palette {
+    <nav>
+        <button data-msg="Add:encoding/base64-encoded">Base64 · encoder</button>
+        <button data-msg="Add:encoding/base64-decoded">Base64 · décoder</button>
+        <button data-msg="Add:github/issues">GitHub · issues</button>
+        <button data-msg="Add:anthropic/reply-from-claude-prompt">Claude · réponse</button>
+        <button data-msg="Add:slack/posted-from-channel-text">Slack · poster</button>
+    </nav>
+}

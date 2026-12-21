@@ -1,0 +1,8 @@
+Produced = Returned
+
+Name * Outcomes => Produced {
+    Outcomes -> Filter((Outcome) => Bool { Outcome.Name -> Eq(Name) }) -> At(1) -> (
+        * None { "null" }
+        * Some<Outcome> { Outcome.Returned }
+    )
+}

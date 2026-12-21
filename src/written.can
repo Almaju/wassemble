@@ -1,0 +1,8 @@
+Written = Inputs
+
+Name * Typed => Written {
+    Typed -> Filter((Typing) => Bool { Typing.Name -> Eq(Name) }) -> At(1) -> (
+        * None { "" }
+        * Some<Typing> { Typing.Inputs }
+    )
+}

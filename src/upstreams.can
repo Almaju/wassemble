@@ -1,0 +1,8 @@
+Upstreams = List<Name>
+
+Links * Name => Upstreams {
+    Links
+        -> Filter((Link) => Bool { Link.Downstream -> Eq(Name) })
+        -> List((Link) => Name { Link.Upstream -> Name })
+        -> Upstreams
+}

@@ -1,0 +1,23 @@
+Resolved = String
+
+Links * Outcomes * Step => Resolved {
+    Step.Inputs -> Trimmed -> Eq("") -> (
+        * False {
+            Outcomes
+                -> Folded(
+                    Step.Inputs
+                    * (Outcome * String) => String {
+                        String -> Substituted(Outcome.Returned * Separator(`"${Outcome.Name}"`))
+                    }
+                )
+        }
+        * True {
+            `[{
+                Links
+                    -> Upstreams(Step.Name)
+                    -> List((Name) => String { Name -> Produced(Outcomes) })
+                    -> Commas
+            }]`
+        }
+    )
+}

@@ -1,0 +1,13 @@
+Progress = Outcomes
+
+Links * Outcomes * Steps => Progress {
+    Steps -> Filter((Step) => Bool { Step -> Ready(Links * Outcomes) }) -> At(1) -> (
+        * None { Steps -> Skipped(Outcomes) -> Progress }
+        * Some<Step> {
+            Outcomes
+                -> Append(Step -> Ran(Links * Outcomes))
+                -> Outcomes
+                -> Progress(Links * Steps)
+        }
+    )
+}

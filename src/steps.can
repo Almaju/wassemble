@@ -1,0 +1,24 @@
+Node * Nodes <- flow
+
+Steps = List<Step>
+
+Nodes * Typed => Steps {
+    Nodes
+        -> List(
+            (Node) => Step {
+                Node.Id
+                    -> Name
+                    -> Step(
+                        Node.Id
+                            -> Name
+                            -> Written(Typed)
+                        * Node.Label
+                            -> Component
+                            -> Package
+                        * Node.Label
+                            -> Function
+                            -> Call
+                    )
+            }
+        )
+}

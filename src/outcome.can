@@ -1,0 +1,25 @@
+Called <- sandbox.canon.sandbox.command
+
+Outcome = Name * Returned * Verdict
+
+Called * Name => Outcome {
+    Called -> StartsWith("{\"ok\":") -> (
+        * False {
+            Called -> StartsWith("{\"error\":") -> (
+                * False { Called -> Returned -> Outcome(Name * Verdict("ok")) }
+                * True {
+                    Called
+                        -> Substring(From(10) * Called -> Length -> Difference(1) -> To)
+                        -> Returned
+                        -> Outcome(Name * Verdict("error"))
+                }
+            )
+        }
+        * True {
+            Called
+                -> Substring(From(7) * Called -> Length -> Difference(1) -> To)
+                -> Returned
+                -> Outcome(Name * Verdict("ok"))
+        }
+    )
+}

@@ -1,0 +1,41 @@
+Called <- sandbox.canon.sandbox.command
+
+AnsweredUnwrapsAnError = TestResult
+
+Unit => AnsweredUnwrapsAnError {
+    List(Called("{\"error\":\"boom\"}") -> Outcome(Name("a")))
+        -> List((Outcome) => String { `{Outcome.Verdict} {Outcome.Returned}` })
+        -> Eq(List("error \"boom\""))
+        -> TestResult
+}
+
+CommasJoinsWithCommas = TestResult
+
+Unit => CommasJoinsWithCommas {
+    List("1" * "2" * "3")
+        -> Commas
+        -> Eq("1,2,3")
+        -> TestResult
+}
+
+ResolvedDefaultsToTheUpstreamOutputs = TestResult
+
+Unit => ResolvedDefaultsToTheUpstreamOutputs {
+    List(Downstream("b") -> Link(Upstream("a")))
+        -> Links
+        -> Resolved(
+            List(Name("a") -> Outcome(Returned("\"hi\"") * Verdict("ok"))) -> Outcomes
+            * Call("f") -> Step(Inputs("") * Name("b") * Package("p"))
+        )
+        -> Eq("[\"hi\"]")
+        -> TestResult
+}
+
+SubstitutedReplacesEveryReference = TestResult
+
+Unit => SubstitutedReplacesEveryReference {
+    "[\"$a\", 1, \"$a\"]"
+        -> Substituted(Returned("\"x\"") * Separator("\"$a\""))
+        -> Eq("[\"x\", 1, \"x\"]")
+        -> TestResult
+}

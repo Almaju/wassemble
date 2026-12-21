@@ -1,0 +1,7 @@
+Label <- flow
+
+Component = String
+
+Label => Component {
+    Label -> Substring(From(1) * Separator("/") -> SplitAt(Label) -> Difference(1) -> To)
+}

@@ -1,0 +1,9 @@
+Ready = Bool
+
+Links * Outcomes * Step => Ready {
+    Step.Name
+        -> Finished(Outcomes)
+        -> Not
+        -> And(Links -> Upstreams(Step.Name) -> Unmet(Outcomes) -> Eq(0))
+        -> Ready
+}

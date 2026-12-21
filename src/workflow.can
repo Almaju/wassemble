@@ -1,0 +1,37 @@
+Edge * Graph * Node <- flow
+
+Workflow = String
+
+Graph => Workflow {
+    `{{"dependencies":{{{
+        Graph.Nodes
+            -> Components
+            -> List(
+                (Component) => Item { `{Component -> Encoded}:{Component -> Reference -> Encoded}` }
+            )
+            -> Items
+            -> Listed
+    }}},"edges":[{
+        Graph.Edges
+            -> List(
+                (Edge) => Item {
+                    `{{"source":{Edge.Source -> Encoded},"target":{Edge.Target -> Encoded}}}`
+                }
+            )
+            -> Items
+            -> Listed
+    }],"nodes":{{{
+        Graph.Nodes
+            -> List(
+                (Node) => Item {
+                    `{Node.Id -> Encoded}:{{"run":{Node.Label -> Function -> Encoded},"use":{
+                        Node.Label
+                            -> Component
+                            -> Encoded
+                    }}}`
+                }
+            )
+            -> Items
+            -> Listed
+    }}}}}`
+}
