@@ -15,10 +15,9 @@ Décompresse l'archive, puis lance `wassemble/wassemble`. Sur macOS, l'app n'est
 
 ## Développer
 
-Wassemble a besoin du canon nightly (la version stable 0.4.0 ne connaît ni les dépendances épinglées ni les apps desktop) :
+Il faut canon 0.5.0 ou plus (la nouvelle syntaxe) : `canon upgrade` met à jour la version stable.
 
 ```sh
-canon use nightly  # dans ce dossier
 canon run .        # ouvre Wassemble dans une fenêtre
 canon run . --addr 127.0.0.1:8080   # ou dans le navigateur
 canon test src

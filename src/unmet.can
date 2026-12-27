@@ -1,7 +1,0 @@
-Unmet = Int
-
-Outcomes * Upstreams => Unmet {
-    Upstreams
-        -> Filter((Name) => Bool { Name -> Finished(Outcomes) -> Not })
-        -> Length
-}

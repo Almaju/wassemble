@@ -1,39 +1,16 @@
-AnsweredUnwrapsAnError = TestResult
+Commas(Commas(Commas = "1" & Returned = "2") & Returned = "3") = "1,2,3"
 
-Unit => AnsweredUnwrapsAnError {
-    List(Reply("{\"error\":\"boom\"}") -> Outcome(Name("a")))
-        -> List((Outcome) => String { `{Outcome.Verdict} {Outcome.Returned}` })
-        -> Eq(List("error \"boom\""))
-        -> TestResult
-}
+Resolved(
+  Links = List(Link(Downstream = "b" & Upstream = "a"))
+  & Outcomes = List(Outcome(Name = "a" & Returned = "\"hi\"" & Verdict = "ok"))
+  & Step(Call = "f" & Inputs = "" & Name = "b" & Package = "p")
+)
+  = "[\"hi\"]"
 
-CommasJoinsWithCommas = TestResult
+Returned(Outcome(Name = "a" & Reply = "{{\"error\":\"boom\"}}")) = "\"boom\""
+Returned(Outcome(Name = "a" & Reply = "{{\"ok\":3}}")) = "3"
 
-Unit => CommasJoinsWithCommas {
-    List("1" * "2" * "3")
-        -> Commas
-        -> Eq("1,2,3")
-        -> TestResult
-}
+Substituted(Resolved = "[\"$a\", 1, \"$a\"]" & Returned = "\"x\"" & Separator = "\"$a\"")
+  = "[\"x\", 1, \"x\"]"
 
-ResolvedDefaultsToTheUpstreamOutputs = TestResult
-
-Unit => ResolvedDefaultsToTheUpstreamOutputs {
-    List(Downstream("b") -> Link(Upstream("a")))
-        -> Links
-        -> Resolved(
-            List(Name("a") -> Outcome(Returned("\"hi\"") * Verdict("ok"))) -> Outcomes
-            * Call("f") -> Step(Inputs("") * Name("b") * Package("p"))
-        )
-        -> Eq("[\"hi\"]")
-        -> TestResult
-}
-
-SubstitutedReplacesEveryReference = TestResult
-
-Unit => SubstitutedReplacesEveryReference {
-    "[\"$a\", 1, \"$a\"]"
-        -> Substituted(Returned("\"x\"") * Separator("\"$a\""))
-        -> Eq("[\"x\", 1, \"x\"]")
-        -> TestResult
-}
+Verdict(Outcome(Name = "a" & Reply = "{{\"error\":\"boom\"}}")) = "error"

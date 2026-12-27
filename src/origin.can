@@ -1,8 +1,7 @@
-Origin = String
+Nothing -> Origin ! Environment
+  ! Origin = "https://almaju.github.io/canon-packages"
+    when EnvironmentVariable("WASSEMBLE_COMPONENTS") = Nothing
+  ! Origin = EnvironmentVariable
+    when EnvironmentVariable("WASSEMBLE_COMPONENTS") = EnvironmentVariable
 
-Environment => Origin {
-    Environment -> EnvironmentVariable("WASSEMBLE_COMPONENTS") -> (
-        * None { "https://almaju.github.io/canon-packages" }
-        * Some<String> { String }
-    )
-}
+Origin = Text

@@ -1,13 +1,9 @@
-Client * Environment * Request => Response {
-    Request.body() -> String -> Form -> Plan -> (
-        * Err<MalformedJson> { MalformedJson -> Body -> Response(Headers() * Status(400)) }
-        * Ok<Plan> {
-            Plan.Links
-                -> Progress(Client * Environment -> Origin * List() -> Outcomes * Plan.Steps)
-                -> Outcomes
-                -> Encoded
-                -> Body
-                -> Response(Headers() * Status(200))
-        }
-    )
-}
+Request -> Response ! Client & Environment
+  ! Response = Response(
+    Body = Encoded(Ran(Links(Plan) & Origin() & Outcomes = List() & Steps(Plan)))
+    & Headers()
+    & Status = 200
+  )
+    when Plan(Form(Text(Chunks(Request)))) = Plan
+  Response = Response(Body = MalformedJson & Headers() & Status = 400)
+    when Plan(Form(Text(Chunks(Request)))) = MalformedJson

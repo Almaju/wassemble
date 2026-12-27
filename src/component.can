@@ -1,7 +1,29 @@
-Label <- flow
+After & Before & Edge & Label & Node from flow
 
-Component = String
+Component = Text
+Exported = Text
 
-Label => Component {
-    Label -> Substring(From(1) * Separator("/") -> SplitAt(Label) -> Difference(1) -> To)
-}
+Label -> Component
+  Component = Before(Separator = "/" & Text = Label)
+
+Label -> Exported
+  Exported = After(Separator = "/" & Text = Label)
+
+Studio -> Plan
+  Plan = Plan(
+    Links = List(
+      Edges(Graph(Studio))
+      & Each = (Edge -> Link = Link(Downstream = Target(Edge) & Upstream = Source(Edge)))
+    )
+    & Steps = List(
+        Nodes(Graph(Studio))
+        & Each = (Node -> Step
+            = Step(
+                Call = Exported(Label(Node))
+                & Inputs = Written(Name = Id(Node) & Typed(Studio))
+                & Name = Id(Node)
+                & Package = Component(Label(Node))
+              )
+          )
+      )
+  )

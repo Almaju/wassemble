@@ -1,9 +1,46 @@
-Node * Nodes <- flow
+After & Before & Label & Node from flow
 
+Card = Html
 Cards = Html
+Entry = Text
 
-Nodes * Outcomes * Typed => Cards {
-    Nodes
-        -> List((Node) => Card { Node.Id -> Name -> Card(Node.Label * Outcomes * Typed) })
-        -> Folded(Html("") * (Card * Html) => Html { Html(`{Html}{Card -> Html}`) })
-}
+Entry & Typed -> Retyped
+  Retyped
+    = Filtered(
+          Typed
+          & Test = (Typing -> Bool = Name(Typing) != Before(Separator = " " & Text = Entry))
+        )
+        then Typing(
+               Inputs = After(Separator = " " & Text = Entry)
+               & Name = Before(Separator = " " & Text = Entry)
+             )
+
+Label & Name & Outcomes & Typed -> Card
+  Card = <article class="card"><h3>{Name}<small>{Label}</small></h3><textarea data-msg-input="Inputs:{Name} " placeholder="Entrées JSON, ex. [&quot;texte&quot;] — vide : les sorties des nœuds reliés" rows="2">{
+    Written(Name & Typed)
+  }</textarea>{Report(Name & Outcomes)}</article>
+
+Name & Outcomes -> Report
+  Report = <p class="idle">Pas encore lancé</p>
+    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Nothing
+  Report = <pre class="{Verdict(Outcome)}">{Returned(Outcome)}</pre>
+    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Outcome
+
+Name & Typed -> Written
+  Written = "" when First(Filtered(Typed & Test = (Typing -> Bool = Name(Typing) = Name))) = Nothing
+  Written = Inputs(Typing)
+    when First(Filtered(Typed & Test = (Typing -> Bool = Name(Typing) = Name))) = Typing
+
+Report = Html
+Retyped = Typed
+
+Studio -> Cards
+  Cards = Folded(
+    Nodes(Graph(Studio))
+    & Html = Html("")
+    & (Html & Node -> Html
+        = Html("{Html}{Card(Label(Node) & Name = Id(Node) & Outcomes(Studio) & Typed(Studio))}")
+      )
+  )
+
+Written = Inputs

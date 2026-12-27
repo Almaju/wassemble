@@ -1,8 +1,80 @@
-Ran = Outcome
+Arguments & Base64 & Called & Compiled & Function from sandbox.canon.sandbox.command
+Base64Encoded from encoding
 
-Client * Links * Origin * Outcomes * Step => Ran {
-    Links -> Upstreams(Step.Name) -> Failed(Outcomes) -> Gt(0) -> (
-        * False { Step -> Executed(Client * Origin * Links -> Resolved(Outcomes * Step)) }
-        * True { Returned("an upstream node failed") -> Outcome(Step.Name * Verdict("skipped")) }
+Failed = Bool
+Finished = Bool
+
+Links & Origin & Outcomes & Step -> Outcome ! Client
+  ! Outcome = Outcome(Origin & Resolved(Links & Outcomes & Step) & Step)
+    when Failed(Outcomes & Upstreams(Links & Name(Step))) = False
+  Outcome = Outcome(Name(Step) & Returned = "an upstream node failed" & Verdict = "skipped")
+    when Failed(Outcomes & Upstreams(Links & Name(Step))) = True
+
+Links & Origin & Outcomes & Steps -> Ran ! Client
+  ! Ran = Ran(Links & Origin & Outcomes = (Outcomes then Outcome(Links & Origin & Outcomes & Step)) & Steps)
+    when First(Filtered(Steps & Test = (Step -> Bool = Ready(Links & Outcomes & Step)))) = Step
+  Ran = Outcomes then Stalled(Outcomes & Steps)
+    when First(Filtered(Steps & Test = (Step -> Bool = Ready(Links & Outcomes & Step)))) = Nothing
+
+Links & Outcomes & Step -> Ready
+  Ready = False when Finished(Name(Step) & Outcomes) = False & Unmet(Links & Outcomes & Step) != 0
+  Ready = False when Finished(Name(Step) & Outcomes) = True
+  Ready = True when Finished(Name(Step) & Outcomes) = False & Unmet(Links & Outcomes & Step) = 0
+
+Links & Outcomes & Step -> Unmet
+  Unmet = Length(
+    Filtered(
+      Upstreams(Links & Name(Step))
+      & Test = (Upstream -> Bool = Finished(Name = Upstream & Outcomes) = False)
     )
-}
+  )
+
+Name & Outcomes -> Finished
+  Finished = (First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) != Nothing)
+
+Origin & Resolved & Step -> Outcome ! Client
+  ! Outcome = Outcome(
+    Name(Step)
+    & Returned = "could not download {Package(Step)}: {HttpError}"
+    & Verdict = "error"
+  )
+    when Fetched(Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm")) = HttpError
+  ! Outcome = Outcome(Name(Step) & Reply = Called)
+    when Called(
+      Compiled(Base64(Base64Encoded(Fetched(Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm")))))
+      & Arguments(Resolved)
+      & Function(Call(Step))
+    ) = Called
+  ! Outcome = Outcome(Name(Step) & Returned = Text & Verdict = "error")
+    when Called(
+      Compiled(Base64(Base64Encoded(Fetched(Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm")))))
+      & Arguments(Resolved)
+      & Function(Call(Step))
+    ) = Text
+  ! Outcome = Outcome(Name(Step) & Returned = Text & Verdict = "error")
+    when Compiled(Base64(Base64Encoded(Fetched(Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm")))))
+      = Text
+  Outcome = Outcome(Name(Step) & Returned = "not an address: {InvalidUrl}" & Verdict = "error")
+    when Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm") = InvalidUrl
+
+Outcomes & Steps -> Stalled
+  Stalled = List(
+    Filtered(Steps & Test = (Step -> Bool = Finished(Name(Step) & Outcomes) = False))
+    & Each = (Step -> Outcome
+        = Outcome(
+            Name(Step)
+            & Returned = "waits on itself: a loop in the links"
+            & Verdict = "skipped"
+          )
+      )
+  )
+
+Outcomes & Upstreams -> Failed
+  Failed = (Length(
+     Filtered(Upstreams & Test = (Upstream -> Bool = Verdict(Name = Upstream & Outcomes) != "ok"))
+   ) > 0)
+
+Ran = Outcomes
+Ready = Bool
+Stalled = Outcomes
+Unmet = Int
