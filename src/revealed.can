@@ -1,0 +1,32 @@
+Disclosed = Text
+
+Resolved & Start & Stop -> Disclosed ! Environment
+  ! Disclosed = "{Substring(Resolved & From = 1 & To = Start - 1)}\"\"{
+    Revealed(Resolved = Substring(Resolved & From = Stop + 1 & To = Length(Resolved)))
+  }"
+    when Stop != 0
+      & EnvironmentVariable(Substring(Resolved & From = Start + 6 & To = Stop - 1)) = Nothing
+  ! Disclosed = "{Substring(Resolved & From = 1 & To = Start - 1)}{Encoded(EnvironmentVariable)}{
+    Revealed(Resolved = Substring(Resolved & From = Stop + 1 & To = Length(Resolved)))
+  }"
+    when Stop != 0
+      & EnvironmentVariable(Substring(Resolved & From = Start + 6 & To = Stop - 1))
+          = EnvironmentVariable
+  Disclosed = Resolved when Stop = 0
+
+Resolved & Start -> Unveiled ! Environment
+  ! Unveiled = Disclosed(
+    Resolved
+    & Start
+    & Stop = Cut(Separator = "\"" & Position = Start + 6 & Text = Resolved)
+  )
+    when Start != 0
+  Unveiled = Resolved when Start = 0
+
+Resolved -> Revealed ! Environment
+  ! Revealed = Unveiled(Resolved & Start = Cut(Separator = "\"$env:" & Position = 1 & Text = Resolved))
+
+Revealed = Text
+Start = Int
+Stop = Int
+Unveiled = Text

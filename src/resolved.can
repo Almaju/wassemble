@@ -22,7 +22,7 @@ Links & Outcomes & Step -> Resolved
     Outcomes
     & Resolved = Inputs(Step)
     & (Outcome & Resolved -> Resolved
-        = Substituted(Resolved & Returned(Outcome) & Separator = "\"${{Name(Outcome)}}\"")
+        = Substituted(Resolved & Returned(Outcome) & Separator = "\"${Name(Outcome)}\"")
       )
   )
     when Trimmed(Inputs(Step)) != ""
