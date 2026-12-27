@@ -1,1 +1,6 @@
-Step = Call * Inputs * Name * Package
+Call = Text
+Inputs = Text
+Name = Text
+Package = Text
+Step = Call & Inputs & Name & Package
+Steps = List(Step)

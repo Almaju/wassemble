@@ -1,14 +1,5 @@
-Commas = String
+Commas = Text
 
-(List<String>) => Commas {
-    List
-        -> Folded(
-            ""
-            * (Commas * String) => Commas {
-                Commas -> Eq("") -> (
-                    * False { `{Commas},{String}` }
-                    * True { String }
-                )
-            }
-        )
-}
+Commas & Returned -> Commas
+  Commas = "{Commas},{Returned}" when Commas != ""
+  Commas = Returned when Commas = ""

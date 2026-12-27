@@ -1,1 +1,4 @@
-Link = Downstream * Upstream
+Downstream = Text
+Link = Downstream & Upstream
+Links = List(Link)
+Upstream = Text

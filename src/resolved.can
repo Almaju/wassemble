@@ -1,23 +1,35 @@
-Resolved = String
-
-Links * Outcomes * Step => Resolved {
-    Step.Inputs -> Trimmed -> Eq("") -> (
-        * False {
-            Outcomes
-                -> Folded(
-                    Step.Inputs
-                    * (Outcome * String) => String {
-                        String -> Substituted(Outcome.Returned * Separator(`"${Outcome.Name}"`))
-                    }
-                )
-        }
-        * True {
-            `[{
-                Links
-                    -> Upstreams(Step.Name)
-                    -> List((Name) => String { Name -> Produced(Outcomes) })
-                    -> Commas
-            }]`
-        }
+Cut & Resolved & Returned & Separator -> Substituted
+  Substituted = "{Substring(Resolved & From = 1 & To = Cut - 1)}{Returned}{
+    Substituted(
+      Substring(Resolved & From = Cut + Length(Separator) & To = Length(Resolved))
+      & Returned
+      & Separator
     )
-}
+  }"
+    when Cut != 0
+  Substituted = Resolved when Cut = 0
+
+Links & Outcomes & Step -> Resolved
+  Resolved = "[{
+    Folded(
+      Upstreams(Links & Name(Step))
+      & Commas = ""
+      & (Commas & Upstream -> Commas = Commas(Commas & Returned(Name = Upstream & Outcomes)))
+    )
+  }]"
+    when Trimmed(Inputs(Step)) = ""
+  Resolved = Folded(
+    Outcomes
+    & Resolved = Inputs(Step)
+    & (Outcome & Resolved -> Resolved
+        = Substituted(Resolved & Returned(Outcome) & Separator = "\"${{Name(Outcome)}}\"")
+      )
+  )
+    when Trimmed(Inputs(Step)) != ""
+
+Resolved = Text
+
+Resolved & Returned & Separator -> Substituted
+  Substituted = Substituted(Cut(Separator & Position = 1 & Text = Resolved) & Resolved & Returned & Separator)
+
+Substituted = Text

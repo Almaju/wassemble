@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install the latest nightly canon
+      - name: Install the stable canon
         run: |
-          curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
+          curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | sh
           echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
       - run: canon --version
       - run: canon check .
       - run: canon test src
 
-  # The desktop app for each platform: the nightly toolchain's canon and
+  # The desktop app for each platform: the stable toolchain's canon and
   # canon-window, with the bundle and the server component beside them.
   app:
     needs: check
@@ -43,9 +43,11 @@ jobs:
       # canon fetches dependencies with git: keep their line endings as
       # committed (LF), or canon reads them as not canonically formatted.
       - run: git config --global core.autocrlf false
-      - name: Download the nightly canon for ${{ matrix.target }}
+      - name: Download the stable canon for ${{ matrix.target }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -fsSL -o canon.tar.gz "https://github.com/Almaju/canon/releases/download/nightly/canon-nightly-${{ matrix.target }}.tar.gz"
+          gh release download --repo Almaju/canon --pattern "canon-v*-${{ matrix.target }}.tar.gz" --output canon.tar.gz
           mkdir -p ../toolchain
           tar -xzf canon.tar.gz -C ../toolchain --strip-components 1
           rm canon.tar.gz
@@ -87,4 +89,4 @@ jobs:
           gh release delete latest --cleanup-tag --yes || true
           gh release create latest assets/* --target "$GITHUB_SHA" --prerelease \
             --title "Wassemble (latest)" \
-            --notes "Built from $GITHUB_SHA with the nightly canon."
+            --notes "Built from $GITHUB_SHA with the stable canon."

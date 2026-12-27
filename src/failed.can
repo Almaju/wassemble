@@ -1,7 +1,0 @@
-Failed = Int
-
-Outcomes * Upstreams => Failed {
-    Upstreams
-        -> Filter((Name) => Bool { Name -> Judged(Outcomes) -> Eq("ok") -> Not })
-        -> Length
-}

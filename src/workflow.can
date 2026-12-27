@@ -1,37 +1,34 @@
-Edge * Graph * Node <- flow
+Edge & Graph & Node from flow
 
-Workflow = String
+Graph -> Workflow
+  Workflow = "{{\"edges\":[{
+    Listed(
+      List(
+        Edges(Graph)
+        & Each = (Edge -> Text
+            = "{{\"source\":{Encoded(Source(Edge))},\"target\":{Encoded(Target(Edge))}}}"
+          )
+      )
+    )
+  }],\"nodes\":{{{
+    Listed(
+      List(
+        Nodes(Graph)
+        & Each = (Node -> Text
+            = "{Encoded(Id(Node))}:{{\"run\":{Encoded(Exported(Label(Node)))},\"use\":{
+                Encoded(Component(Label(Node)))
+              }}}"
+          )
+      )
+    )
+  }}}}}"
 
-Graph => Workflow {
-    `{{"dependencies":{{{
-        Graph.Nodes
-            -> Components
-            -> List(
-                (Component) => Item { `{Component -> Encoded}:{Component -> Reference -> Encoded}` }
-            )
-            -> Items
-            -> Listed
-    }}},"edges":[{
-        Graph.Edges
-            -> List(
-                (Edge) => Item {
-                    `{{"source":{Edge.Source -> Encoded},"target":{Edge.Target -> Encoded}}}`
-                }
-            )
-            -> Items
-            -> Listed
-    }],"nodes":{{{
-        Graph.Nodes
-            -> List(
-                (Node) => Item {
-                    `{Node.Id -> Encoded}:{{"run":{Node.Label -> Function -> Encoded},"use":{
-                        Node.Label
-                            -> Component
-                            -> Encoded
-                    }}}`
-                }
-            )
-            -> Items
-            -> Listed
-    }}}}}`
-}
+List(Text) -> Listed
+  Listed = Folded(
+    List
+    & Listed = ""
+    & (Listed & Text -> Listed = Listed(Commas(Commas = Listed & Returned = Text)))
+  )
+
+Listed = Text
+Workflow = Text

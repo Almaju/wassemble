@@ -1,23 +1,29 @@
-Outcome = Name * Returned * Verdict
+Name & Outcomes -> Returned
+  Returned = "null"
+    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Nothing
+  Returned = Returned(Outcome)
+    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Outcome
 
-Reply * Name => Outcome {
-    Reply -> StartsWith("{\"ok\":") -> (
-        * False {
-            Reply -> StartsWith("{\"error\":") -> (
-                * False { Reply -> Returned -> Outcome(Name * Verdict("ok")) }
-                * True {
-                    Reply
-                        -> Substring(From(10) * Reply -> Length -> Difference(1) -> To)
-                        -> Returned
-                        -> Outcome(Name * Verdict("error"))
-                }
-            )
-        }
-        * True {
-            Reply
-                -> Substring(From(7) * Reply -> Length -> Difference(1) -> To)
-                -> Returned
-                -> Outcome(Name * Verdict("ok"))
-        }
-    )
-}
+Name & Outcomes -> Verdict
+  Verdict = ""
+    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Nothing
+  Verdict = Verdict(Outcome)
+    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Outcome
+
+Name & Reply -> Outcome
+  Outcome = Outcome(
+    Name
+    & Returned = Substring(Reply & From = 10 & To = Length(Reply) - 1)
+    & Verdict = "error"
+  )
+    when StartsWith(Reply & "{{\"error\":") = True
+  Outcome = Outcome(Name & Returned = Reply & Verdict = "ok")
+    when StartsWith(Reply & "{{\"error\":") = False & StartsWith(Reply & "{{\"ok\":") = False
+  Outcome = Outcome(Name & Returned = Substring(Reply & From = 7 & To = Length(Reply) - 1) & Verdict = "ok")
+    when StartsWith(Reply & "{{\"error\":") = False & StartsWith(Reply & "{{\"ok\":") = True
+
+Outcome = Name & Returned & Verdict
+Outcomes = List(Outcome)
+Reply = Text
+Returned = Text
+Verdict = Text
