@@ -4,13 +4,13 @@ Base64Encoded from encoding
 Failed = Bool
 Finished = Bool
 
-Links & Origin & Outcomes & Step -> Outcome ! Client
+Links & Origin & Outcomes & Step -> Outcome ! Client & Environment
   ! Outcome = Outcome(Origin & Resolved(Links & Outcomes & Step) & Step)
     when Failed(Outcomes & Upstreams(Links & Name(Step))) = False
   Outcome = Outcome(Name(Step) & Returned = "an upstream node failed" & Verdict = "skipped")
     when Failed(Outcomes & Upstreams(Links & Name(Step))) = True
 
-Links & Origin & Outcomes & Steps -> Ran ! Client
+Links & Origin & Outcomes & Steps -> Ran ! Client & Environment
   ! Ran = Ran(Links & Origin & Outcomes = (Outcomes then Outcome(Links & Origin & Outcomes & Step)) & Steps)
     when First(Filtered(Steps & Test = (Step -> Bool = Ready(Links & Outcomes & Step)))) = Step
   Ran = Outcomes then Stalled(Outcomes & Steps)
@@ -32,7 +32,7 @@ Links & Outcomes & Step -> Unmet
 Name & Outcomes -> Finished
   Finished = (First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) != Nothing)
 
-Origin & Resolved & Step -> Outcome ! Client
+Origin & Resolved & Step -> Outcome ! Client & Environment
   ! Outcome = Outcome(
     Name(Step)
     & Returned = "could not download {Package(Step)}: {HttpError}"
@@ -42,13 +42,13 @@ Origin & Resolved & Step -> Outcome ! Client
   ! Outcome = Outcome(Name(Step) & Reply = Called)
     when Called(
       Compiled(Base64(Base64Encoded(Fetched(Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm")))))
-      & Arguments(Resolved)
+      & Arguments(Revealed(Resolved))
       & Function(Call(Step))
     ) = Called
   ! Outcome = Outcome(Name(Step) & Returned = Text & Verdict = "error")
     when Called(
       Compiled(Base64(Base64Encoded(Fetched(Url("{Origin}/{Package(Step)}/{Package(Step)}.wasm")))))
-      & Arguments(Resolved)
+      & Arguments(Revealed(Resolved))
       & Function(Call(Step))
     ) = Text
   ! Outcome = Outcome(Name(Step) & Returned = Text & Verdict = "error")

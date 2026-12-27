@@ -1,6 +1,13 @@
 Commas(Commas(Commas = "1" & Returned = "2") & Returned = "3") = "1,2,3"
 
 Resolved(
+  Links = List()
+  & Outcomes = List(Outcome(Name = "a" & Returned = "\"hi\"" & Verdict = "ok"))
+  & Step(Call = "f" & Inputs = "[\"$a\", 2]" & Name = "b" & Package = "p")
+)
+  = "[\"hi\", 2]"
+
+Resolved(
   Links = List(Link(Downstream = "b" & Upstream = "a"))
   & Outcomes = List(Outcome(Name = "a" & Returned = "\"hi\"" & Verdict = "ok"))
   & Step(Call = "f" & Inputs = "" & Name = "b" & Package = "p")
