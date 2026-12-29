@@ -7,17 +7,13 @@ Msg & Studio -> Studio
   Studio = Studio
     when Before(Separator = ":" & Text = Msg) = "Ran"
       & Received(After(Separator = ":" & Text = Msg)) = MalformedJson
-  Studio = Studio(
-    Graph(Studio)
-    & Outcomes(Studio)
-    & Typed = Retyped(Entry = After(Separator = ":" & Text = Msg) & Typed(Studio))
-  )
-    when Before(Separator = ":" & Text = Msg) = "Inputs"
-  Studio = Studio(Graph(Edit = Msg & Graph(Studio)) & Outcomes(Studio) & Typed(Studio))
+  Studio = Studio(Studio & Graph(Edit = Msg & Graph(Studio)))
     when Before(Separator = ":" & Text = Msg) != ("Inputs" | "Ran")
-  Studio = Studio(Graph(Studio) & Outcomes = Received & Typed(Studio))
+  Studio = Studio(Studio & Outcomes = Received)
     when Before(Separator = ":" & Text = Msg) = "Ran"
       & Received(After(Separator = ":" & Text = Msg)) = Received
+  Studio = Studio(Studio & Typed = Retyped(Entry = After(Separator = ":" & Text = Msg) & Typed(Studio)))
+    when Before(Separator = ":" & Text = Msg) = "Inputs"
 
 Nothing -> Init
   Init = Studio(

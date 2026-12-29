@@ -6,10 +6,7 @@ Entry = Text
 
 Entry & Typed -> Retyped
   Retyped
-    = Filtered(
-          Typed
-          & Test = (Typing -> Bool = Name(Typing) != Before(Separator = " " & Text = Entry))
-        )
+    = Filtered(Typed & Name(Typing) != Before(Separator = " " & Text = Entry))
         then Typing(
                Inputs = After(Separator = " " & Text = Entry)
                & Name = Before(Separator = " " & Text = Entry)
@@ -22,14 +19,13 @@ Label & Name & Outcomes & Typed -> Card
 
 Name & Outcomes -> Report
   Report = <p class="idle">Pas encore lancé</p>
-    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Nothing
+    when First(Filtered(Outcomes & Name(Outcome) = Name)) = Nothing
   Report = <pre class="{Verdict(Outcome)}">{Returned(Outcome)}</pre>
-    when First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) = Outcome
+    when First(Filtered(Outcomes & Name(Outcome) = Name)) = Outcome
 
 Name & Typed -> Written
-  Written = "" when First(Filtered(Typed & Test = (Typing -> Bool = Name(Typing) = Name))) = Nothing
-  Written = Inputs(Typing)
-    when First(Filtered(Typed & Test = (Typing -> Bool = Name(Typing) = Name))) = Typing
+  Written = "" when First(Filtered(Typed & Name(Typing) = Name)) = Nothing
+  Written = Inputs(Typing) when First(Filtered(Typed & Name(Typing) = Name)) = Typing
 
 Report = Html
 Retyped = Typed

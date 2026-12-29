@@ -15,7 +15,7 @@ Décompresse l'archive, puis lance `wassemble/wassemble`. Sur macOS, l'app n'est
 
 ## Développer
 
-Il faut canon 0.5.0 ou plus (la nouvelle syntaxe) : `canon upgrade` met à jour la version stable.
+Il faut canon 0.6.0 ou plus : `canon upgrade` met à jour la version stable.
 
 ```sh
 canon run .        # ouvre Wassemble dans une fenêtre
