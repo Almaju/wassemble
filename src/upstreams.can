@@ -1,4 +1,4 @@
 Links & Name -> Upstreams
-  Upstreams = Upstream(Filtered(Links & Test = (Link -> Bool = Downstream(Link) = Name)))
+  Upstreams = Upstream(Filtered(Links & Downstream(Link) = Name))
 
 Upstreams = List(Upstream)

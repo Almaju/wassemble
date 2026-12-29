@@ -8,29 +8,24 @@ Links & Origin & Outcomes & Step -> Outcome ! Client & Environment
   ! Outcome = Outcome(Origin & Resolved(Links & Outcomes & Step) & Step)
     when Failed(Outcomes & Upstreams(Links & Name(Step))) = False
   Outcome = Outcome(Name(Step) & Returned = "an upstream node failed" & Verdict = "skipped")
-    when Failed(Outcomes & Upstreams(Links & Name(Step))) = True
+    when Failed(Outcomes & Upstreams(Links & Name(Step)))
 
 Links & Origin & Outcomes & Steps -> Ran ! Client & Environment
   ! Ran = Ran(Links & Origin & Outcomes = (Outcomes then Outcome(Links & Origin & Outcomes & Step)) & Steps)
-    when First(Filtered(Steps & Test = (Step -> Bool = Ready(Links & Outcomes & Step)))) = Step
+    when First(Filtered(Steps & Ready(Links & Outcomes & Step))) = Step
   Ran = Outcomes then Stalled(Outcomes & Steps)
-    when First(Filtered(Steps & Test = (Step -> Bool = Ready(Links & Outcomes & Step)))) = Nothing
+    when First(Filtered(Steps & Ready(Links & Outcomes & Step))) = Nothing
 
 Links & Outcomes & Step -> Ready
+  Ready = False when Finished(Name(Step) & Outcomes)
   Ready = False when Finished(Name(Step) & Outcomes) = False & Unmet(Links & Outcomes & Step) != 0
-  Ready = False when Finished(Name(Step) & Outcomes) = True
   Ready = True when Finished(Name(Step) & Outcomes) = False & Unmet(Links & Outcomes & Step) = 0
 
 Links & Outcomes & Step -> Unmet
-  Unmet = Length(
-    Filtered(
-      Upstreams(Links & Name(Step))
-      & Test = (Upstream -> Bool = Finished(Name = Upstream & Outcomes) = False)
-    )
-  )
+  Unmet = Length(Filtered(Upstreams(Links & Name(Step)) & Finished(Name = Upstream & Outcomes) = False))
 
 Name & Outcomes -> Finished
-  Finished = (First(Filtered(Outcomes & Test = (Outcome -> Bool = Name(Outcome) = Name))) != Nothing)
+  Finished = (First(Filtered(Outcomes & Name(Outcome) = Name)) != Nothing)
 
 Origin & Resolved & Step -> Outcome ! Client & Environment
   ! Outcome = Outcome(
@@ -59,7 +54,7 @@ Origin & Resolved & Step -> Outcome ! Client & Environment
 
 Outcomes & Steps -> Stalled
   Stalled = List(
-    Filtered(Steps & Test = (Step -> Bool = Finished(Name(Step) & Outcomes) = False))
+    Filtered(Steps & Finished(Name(Step) & Outcomes) = False)
     & Each = (Step -> Outcome
         = Outcome(
             Name(Step)
@@ -70,9 +65,7 @@ Outcomes & Steps -> Stalled
   )
 
 Outcomes & Upstreams -> Failed
-  Failed = (Length(
-     Filtered(Upstreams & Test = (Upstream -> Bool = Verdict(Name = Upstream & Outcomes) != "ok"))
-   ) > 0)
+  Failed = (Length(Filtered(Upstreams & Verdict(Name = Upstream & Outcomes) != "ok")) > 0)
 
 Ran = Outcomes
 Ready = Bool
